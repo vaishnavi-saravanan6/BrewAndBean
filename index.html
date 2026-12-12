@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Brew & Bean — thoughtfully sourced specialty coffee, roasted in small batches and crafted for your everyday ritual.">
+  <title>Brew &amp; Bean — Small-Batch Specialty Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Subtle Editorial Entrance Curtain -->
+  <div class="intro-curtain" id="introCurtain" aria-hidden="true">
+    <div class="curtain-mark">
+      <span class="curtain-eyebrow">SMALL-BATCH ROASTERY</span>
+      <strong>Brew <em>&amp;</em> Bean.</strong>
+    </div>
+  </div>
+
+  <!-- Tactile Paper Grain & Custom Cursor Halo -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="cursor-halo" id="cursorHalo" aria-hidden="true"></div>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <!-- Fixed Traveling Coffee Product Stage -->
+  <div class="traveler" id="traveler" aria-hidden="true" data-roast="light">
+    <div class="traveler-shadow" id="travelerShadow"></div>
+    <div class="traveler-inner" id="travelerInner">
+      <div class="pouch" id="pouch">
+        <div class="pouch-crimp">
+          <span class="crimp-notch left"></span>
+          <span class="crimp-notch right"></span>
+          <span class="tin-tie">BATCH 042 · ROASTED TO ORDER</span>
+        </div>
+        <div class="pouch-valve" title="One-way degassing valve">
+          <span class="valve-ring"></span>
+        </div>
+        <div class="pouch-sheen" id="pouchSheen"></div>
+        <div class="pouch-label">
+          <div class="label-border">
+            <span class="label-eyebrow">SMALL BATCH · SINGLE ORIGIN</span>
+            <svg class="label-crest" viewBox="0 0 36 24" fill="none" aria-hidden="true">
+              <path d="M18 3C13.5 3 10.5 7 10.5 12C10.5 17 13.5 21 18 21C22.5 21 25.5 17 25.5 12C25.5 7 22.5 3 18 3Z" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M18 4.5C16.2 9 19.8 15 18 19.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M4 12H8M28 12H32" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+            <strong class="label-brand">BREW<br>&amp; BEAN</strong>
+            <span class="label-divider"></span>
+            <span class="label-roast" id="pouchRoastName">SOLSTICE · LIGHT ROAST</span>
+            <span class="label-notes" id="pouchNotes">Bergamot · Honey · White Peach</span>
+            <span class="label-meta">
+              <span id="pouchGrind">WHOLE BEAN</span>
+              <span>·</span>
+              <span id="pouchWeight">250 G</span>
+            </span>
+          </div>
+        </div>
+        <div class="pouch-fold left"></div>
+        <div class="pouch-fold right"></div>
+        <div class="pouch-gusset"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="topbar" id="topbar">
+    <a class="logo" href="#home" aria-label="Brew and Bean home">
+      Brew <span>&amp;</span> Bean<span class="logo-dot">.</span>
+    </a>
+    <nav class="nav" id="primaryNav" aria-label="Primary navigation">
+      <a href="#story" data-nav="story">Harvest</a>
+      <a href="#roast" data-nav="roast">The Roast</a>
+      <a href="#pack" data-nav="pack">Packaging</a>
+      <a href="#ritual" data-nav="ritual">Brewing</a>
+      <a href="#order" data-nav="order">Shop</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="cart-trigger" id="cartTriggerBtn" type="button" aria-label="Open shopping bag" aria-controls="cartDrawer" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M3.5 5.5H14.5L15.5 15.5H2.5L3.5 5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M6.5 5.5V4.5C6.5 3.12 7.62 2 9 2C10.38 2 11.5 3.12 11.5 4.5V5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="cart-label">Bag</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a class="nav-cta" href="#order">Shop Coffee</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#story">01 · Coffee Cherry &amp; Harvest</a>
+      <a href="#roast">02 · Light vs Dark Roast</a>
+      <a href="#pack">03 · Coffee Packaging</a>
+      <a href="#ritual">04 · Brewing &amp; Pouring</a>
+      <a href="#order">05 · Shop &amp; Reserve</a>
+    </nav>
+  </div>
+
+  <!-- Side Chapter Rail -->
+  <aside class="chapter-rail" aria-label="Story progress">
+    <a href="#home" class="rail-dot active" data-step="0" aria-label="Introduction"><span>Intro</span></a>
+    <a href="#story" class="rail-dot" data-step="1" aria-label="Chapter 01: Harvest"><span>01</span></a>
+    <a href="#roast" class="rail-dot" data-step="2" aria-label="Chapter 02: Roast"><span>02</span></a>
+    <a href="#pack" class="rail-dot" data-step="3" aria-label="Chapter 03: Packaging"><span>03</span></a>
+    <a href="#ritual" class="rail-dot" data-step="4" aria-label="Chapter 04: Brewing"><span>04</span></a>
+    <a href="#order" class="rail-dot" data-step="5" aria-label="Chapter 05: Shop"><span>05</span></a>
+  </aside>
+
+  <main id="mainContent">
+    <!-- Hero Section -->
+    <section class="hero" id="home" data-section="0">
+      <div class="hero-content">
+        <div class="eyebrow reveal">Small batch · Single origin · Est. 2026</div>
+        <h1 class="reveal delay-1">A better kind<br>of <em>daily ritual.</em></h1>
+        <p class="hero-copy reveal delay-2">
+          For slow mornings, quiet focus, and unhurried conversations. Thoughtfully sourced specialty coffee roasted in micro-lots for clarity, sweetness, and depth—from highland cherry to your favourite cup.
+        </p>
+        <div class="actions reveal delay-3">
+          <a class="btn btn-primary" href="#order">
+            <span>Shop fresh roasts</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button class="btn-ghost" id="heroPlayBtn" type="button">
+            <span class="play-icon" aria-hidden="true">▶</span>
+            <span>Play 25s story</span>
+          </button>
+        </div>
+        <dl class="hero-specs reveal delay-4">
+          <div>
+            <dt>Origins</dt>
+            <dd>Ethiopia &amp; Colombia</dd>
+          </div>
+          <div>
+            <dt>Elevation</dt>
+            <dd>1,850–2,100 MASL</dd>
+          </div>
+          <div>
+            <dt>Roast Cadence</dt>
+            <dd>Roasted to Order</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-art">
+        <div class="hero-orbit">
+          <svg class="orbit-rings" viewBox="0 0 480 480" fill="none" aria-hidden="true">
+            <circle cx="240" cy="240" r="234" stroke="rgba(184,140,82,0.3)" stroke-dasharray="4 7"/>
+            <circle cx="240" cy="240" r="204" stroke="rgba(184,140,82,0.2)"/>
+          </svg>
+          <div class="hero-photo-frame">
+            <img src="assets/hero-coffee.jpg" alt="Artisanal stoneware cup of espresso with golden crema and roasted coffee beans on travertine stone" width="1024" height="1024" fetchpriority="high">
+            <div class="photo-vignette"></div>
+          </div>
+          <div class="product-anchor hero-anchor" data-step="0" data-rot="-6" data-tilt="8" data-scale="0.88"></div>
+          <div class="floating-bean bean-a" data-parallax="0.06"></div>
+          <div class="floating-bean bean-b" data-parallax="-0.05"></div>
+        </div>
+        <div class="hero-stamp" aria-hidden="true">
+          <svg viewBox="0 0 100 100" class="stamp-svg">
+            <defs>
+              <path id="stampCircle" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/>
+            </defs>
+            <text font-size="8.4" letter-spacing="2.4" fill="currentColor">
+              <textPath href="#stampCircle">ROASTED WITH CARE · EST. 2026 · </textPath>
+            </text>
+          </svg>
+          <span class="stamp-center">✳</span>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#story" aria-label="Scroll to chapter one">
+        <span>Scroll to journey</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- Chapter 01: Coffee Cherry & Harvesting -->
+    <section class="story-section section-cream" id="story" data-section="1">
+      <div class="scene reveal">
+        <div class="scene-card scene-harvest">
+          <img class="scene-photo" src="assets/harvest-cherries.jpg" alt="Ripe crimson coffee cherries growing on a green branch in highland morning sunlight" width="1024" height="1024" loading="lazy">
+          <div class="scene-scrim scrim-warm"></div>
+          <div class="product-anchor anchor-harvest" data-step="1" data-rot="-7" data-tilt="10" data-scale="0.72"></div>
+          <span class="scene-tag light">1,850M · Selective Hand-Pick</span>
+        </div>
+      </div>
+
+      <div class="story-copy">
+        <div class="step reveal">01 / Coffee cherry &amp; harvesting</div>
+        <h2 class="reveal delay-1">It starts with<br><em>patient harvest.</em></h2>
+        <p class="reveal delay-2">
+          Every memorable cup begins long before the kettle boils. Grown slowly beneath high-altitude shade in Yirgacheffe and Huila, our coffee cherries are selectively hand-picked only at peak crimson ripeness and sun-dried on raised beds.
+        </p>
+        <div class="editorial-metrics reveal delay-3">
+          <div class="metric-card">
+            <span class="metric-label">Selection</span>
+            <strong>100% Hand-Picked</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Process</span>
+            <strong>Washed &amp; Sun-Dried</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 02: Light Roast vs Dark Roast -->
+    <section class="story-section section-espresso" id="roast" data-section="2">
+      <div class="story-copy">
+        <div class="step reveal">02 / Light roast vs dark roast</div>
+        <h2 class="reveal delay-1">Two roasts.<br><em>Your kind of moment.</em></h2>
+        <p class="reveal delay-2">
+          Bright, floral lift for unhurried mornings — or deep, velvety cacao richness when the afternoon slows down. Switch between our two signature profiles to preview how the roast curve transforms the bag.
+        </p>
+
+        <div class="roast-switcher reveal delay-3" role="tablist" aria-label="Select coffee roast profile">
+          <button class="roast-tab active" type="button" role="tab" aria-selected="true" data-roast-choice="light">
+            <span class="tab-swatch swatch-light"></span>
+            <span>
+              <strong>Solstice · Light</strong>
+              <small>196°C · Floral &amp; Citrus</small>
+            </span>
+          </button>
+          <button class="roast-tab" type="button" role="tab" aria-selected="false" data-roast-choice="dark">
+            <span class="tab-swatch swatch-dark"></span>
+            <span>
+              <strong>Nocturne · Dark</strong>
+              <small>224°C · Cacao &amp; Hazelnut</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="roast-meters reveal delay-4" id="roastMeters">
+          <div class="meter-row">
+            <span>Acidity</span>
+            <div class="meter-track"><div class="meter-fill" data-meter="acidity" style="width:82%"></div></div>
+            <em data-meter-val="acidity">Bright</em>
+          </div>
+          <div class="meter-row">
+            <span>Body</span>
+            <div class="meter-track"><div class="meter-fill" data-meter="body" style="width:54%"></div></div>
+            <em data-meter-val="body">Silky</em>
+          </div>
+          <div class="meter-row">
+            <span>Sweetness</span>
+            <div class="meter-track"><div class="meter-fill" data-meter="sweetness" style="width:88%"></div></div>
+            <em data-meter-val="sweetness">Honeyed</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="scene reveal">
+        <div class="scene-card scene-roast" data-active-roast="light">
+          <img class="scene-photo" src="assets/roast-beans.jpg" alt="Light cinnamon roast and glossy dark espresso roast coffee beans side by side on dark stone" width="1024" height="1024" loading="lazy">
+          <div class="roast-split-overlay"></div>
+          <div class="roast-badges">
+            <button type="button" class="roast-pill-badge is-active" data-roast-choice="light">Light · 196°C</button>
+            <button type="button" class="roast-pill-badge" data-roast-choice="dark">Dark · 224°C</button>
+          </div>
+          <div class="product-anchor anchor-roast" data-step="2" data-rot="4" data-tilt="-10" data-scale="0.82"></div>
+          <span class="scene-tag light" id="roastStageTag">Solstice Profile Active</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 03: Coffee Packaging -->
+    <section class="story-section section-paper" id="pack" data-section="3">
+      <div class="scene reveal">
+        <div class="scene-card scene-pack">
+          <img class="scene-photo pack-bg-photo" src="assets/roast-beans.jpg" alt="" width="1024" height="1024" loading="lazy">
+          <div class="pack-ivory-veil"></div>
+          <svg class="blueprint-ring" viewBox="0 0 460 460" fill="none" aria-hidden="true">
+            <circle cx="230" cy="230" r="188" stroke="rgba(184,140,82,0.4)" stroke-dasharray="3 6"/>
+            <circle cx="230" cy="230" r="144" stroke="rgba(36,22,16,0.14)"/>
+            <path d="M230 20V46M230 414V440M20 230H46M414 230H440" stroke="rgba(184,140,82,0.55)" stroke-width="1"/>
+          </svg>
+          <div class="product-anchor anchor-pack" data-step="3" data-rot="0" data-tilt="0" data-scale="1.05"></div>
+
+          <button type="button" class="callout-pin pin-valve is-active" data-pin="valve">
+            <span class="pin-dot"></span>
+            <span class="pin-label">One-way valve</span>
+          </button>
+          <button type="button" class="callout-pin pin-barrier" data-pin="barrier">
+            <span class="pin-dot"></span>
+            <span class="pin-label">Triple barrier</span>
+          </button>
+          <button type="button" class="callout-pin pin-stamp" data-pin="stamp">
+            <span class="pin-dot"></span>
+            <span class="pin-label">Foil batch seal</span>
+          </button>
+          <button type="button" class="callout-pin pin-tie" data-pin="tie">
+            <span class="pin-dot"></span>
+            <span class="pin-label">Resealable tin-tie</span>
+          </button>
+          <span class="scene-tag">Nitrogen-Flushed · Compostable</span>
+        </div>
+      </div>
+
+      <div class="story-copy">
+        <div class="step reveal">03 / Coffee packaging</div>
+        <h2 class="reveal delay-1">Good things,<br><em>kept unmistakably fresh.</em></h2>
+        <p class="reveal delay-2">
+          Delicate aromatics fade within days when exposed to oxygen and light. Within twenty minutes of cooling, each micro-lot is nitrogen-flushed and sealed inside our matte compostable pouch.
+        </p>
+        <div class="pack-detail-box reveal delay-3" id="packDetailBox">
+          <span class="detail-kicker" id="packDetailKicker">01 · ONE-WAY AROMA VALVE</span>
+          <p id="packDetailText">Allows freshly roasted coffee to naturally degas CO₂ while blocking oxygen from entering the pouch.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 04: Coffee Preparation & Pouring -->
+    <section class="story-section section-umber" id="ritual" data-section="4">
+      <div class="story-copy">
+        <div class="step reveal">04 / Preparation &amp; pouring</div>
+        <h2 class="reveal delay-1">And then, the<br><em>world slows down.</em></h2>
+        <p class="reveal delay-2">
+          Grind moments before brewing, bloom gently at 93°C, and pour in calm concentric circles. As the cup warms your hands, notes of toasted caramel and stone fruit fill the room.
+        </p>
+
+        <div class="brew-toggle reveal delay-3" role="group" aria-label="Brewing method">
+          <button type="button" class="brew-btn active" data-brew="pourover">Pour-Over · 2m 45s</button>
+          <button type="button" class="brew-btn" data-brew="espresso">Espresso · 28s</button>
+        </div>
+
+        <dl class="brew-recipe reveal delay-4" id="brewRecipe">
+          <div><dt>Dose</dt><dd id="brewDose">18g</dd></div>
+          <div><dt>Yield</dt><dd id="brewYield">288g</dd></div>
+          <div><dt>Water</dt><dd id="brewTemp">93°C</dd></div>
+          <div><dt>Ratio</dt><dd id="brewRatio">1 : 16</dd></div>
+        </dl>
+      </div>
+
+      <div class="scene reveal">
+        <div class="scene-card scene-pour">
+          <img class="scene-photo" src="assets/brewing-pour.jpg" alt="Hot amber coffee pouring from a matte black gooseneck kettle into a ribbed cream ceramic dripper and glass carafe" width="1024" height="1024" loading="lazy">
+          <div class="scene-scrim scrim-espresso"></div>
+          <div class="steam-group" aria-hidden="true">
+            <span class="steam-wisp w1"></span>
+            <span class="steam-wisp w2"></span>
+            <span class="steam-wisp w3"></span>
+          </div>
+          <div class="product-anchor anchor-pour" data-step="4" data-rot="-10" data-tilt="12" data-scale="0.7"></div>
+          <span class="scene-tag light" id="pourStageTag">Pour-Over Extraction · 93°C</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 05: Product Presentation & Shopping -->
+    <section class="order-section" id="order" data-section="5">
+      <div class="order-grid">
+        <div class="order-stage reveal">
+          <div class="scene-card scene-order">
+            <div class="pedestal-ring"></div>
+            <div class="product-anchor anchor-order" data-step="5" data-rot="3" data-tilt="-6" data-scale="0.98"></div>
+            <div class="pedestal-shadow"></div>
+            <span class="scene-tag" id="orderStageTag">250g · Whole Bean · $18</span>
+          </div>
+          <div class="origin-strip reveal delay-2">
+            <div><span>Origin</span><strong id="originText">Yirgacheffe, Ethiopia</strong></div>
+            <div><span>Notes</span><strong id="notesText">Bergamot · Honey · Peach</strong></div>
+            <div><span>Harvest</span><strong>2026 Micro-Lot</strong></div>
+          </div>
+        </div>
+
+        <div class="order-panel">
+          <div class="eyebrow reveal">05 / Shop our small-batch roasts</div>
+          <h2 class="reveal delay-1">Make room for<br><em>better coffee.</em></h2>
+          <p class="order-intro reveal delay-2">
+            Roasted to order and dispatched within 24 hours. Select your roast profile, grind, and bag size to add directly to your tasting bag.
+          </p>
+
+          <form class="configurator reveal delay-3" id="orderConfigurator">
+            <div class="config-group">
+              <span class="config-label">Roast Profile</span>
+              <div class="pill-row" role="radiogroup" aria-label="Roast profile">
+                <button type="button" class="choice-pill active" data-cfg-roast="light">Solstice · Light</button>
+                <button type="button" class="choice-pill" data-cfg-roast="dark">Nocturne · Dark</button>
+              </div>
+            </div>
+
+            <div class="config-group">
+              <span class="config-label">Grind Type</span>
+              <div class="pill-row" role="radiogroup" aria-label="Grind type">
+                <button type="button" class="choice-pill active" data-cfg-grind="WHOLE BEAN">Whole Bean</button>
+                <button type="button" class="choice-pill" data-cfg-grind="POUR-OVER">Pour-Over</button>
+                <button type="button" class="choice-pill" data-cfg-grind="ESPRESSO">Espresso</button>
+              </div>
+            </div>
+
+            <div class="config-row-split">
+              <div class="config-group">
+                <span class="config-label">Bag Size</span>
+                <div class="pill-row" role="radiogroup" aria-label="Bag weight">
+                  <button type="button" class="choice-pill active" data-cfg-weight="250 G" data-price="18">250g · $18</button>
+                  <button type="button" class="choice-pill" data-cfg-weight="500 G" data-price="32">500g · $32</button>
+                  <button type="button" class="choice-pill" data-cfg-weight="1 KG" data-price="58">1kg · $58</button>
+                </div>
+              </div>
+
+              <div class="config-group">
+                <span class="config-label">Quantity</span>
+                <div class="qty-stepper" aria-label="Quantity selector">
+                  <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+                  <span id="qtyValue" aria-live="polite">1</span>
+                  <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="order-summary-bar">
+              <div>
+                <span class="summary-title" id="summaryTitle">Solstice Light Roast · 250g</span>
+                <span class="summary-sub" id="summarySub">Whole Bean · Qty 1 · Roasted to order</span>
+              </div>
+              <strong class="summary-price" id="summaryPrice">$18</strong>
+            </div>
+
+            <div class="order-actions">
+              <button type="button" class="btn btn-primary" id="addToCartBtn">
+                <span id="addToCartLabel">Add to Bag — $18</span>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2.5V11.5M2.5 7H11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </button>
+              <button type="button" class="btn-outline" id="openWholesaleModal">Wholesale Enquiry</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo" href="#home">Brew <span>&amp;</span> Bean<span class="logo-dot">.</span></a>
+    <span class="footer-note">Thoughtfully sourced &amp; small-batch roasted for everyday rituals.</span>
+    <span class="footer-copy">© 2026 Brew &amp; Bean · Specialty Coffee Roasters</span>
+  </footer>
+
+  <!-- Play Story Floating Dock -->
+  <div class="story-player" id="storyPlayer" aria-label="Story playback controls">
+    <button class="play-btn" id="playStoryBtn" type="button">
+      <svg class="play-ring" viewBox="0 0 36 36" aria-hidden="true">
+        <circle class="ring-bg" cx="18" cy="18" r="15.5"/>
+        <circle class="ring-progress" id="playRingProgress" cx="18" cy="18" r="15.5"/>
+      </svg>
+      <span class="play-glyph" id="playGlyph">▶</span>
+      <span class="play-text" id="playText">Play story · 25s</span>
+    </button>
+    <span class="player-chapter" id="playerChapter">Intro</span>
+  </div>
+
+  <!-- Slide-Over Shopping Cart & Demo Checkout Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="eyebrow">Roastery Bag</span>
+        <h3 id="cartDrawerTitle">Your Selection</h3>
+      </div>
+      <button type="button" class="drawer-close" id="closeCartBtn" aria-label="Close bag">✕</button>
+    </div>
+
+    <div class="shipping-meter">
+      <p id="shippingNote">Add <strong>$45</strong> for complimentary roastery shipping.</p>
+      <div class="shipping-track"><div class="shipping-fill" id="shippingFill" style="width:0%"></div></div>
+    </div>
+
+    <!-- Step 1: Cart Items View -->
+    <div class="drawer-body" id="cartItemsView">
+      <div class="cart-items" id="cartItemsList"></div>
+      <div class="cart-empty" id="cartEmptyState">
+        <p>Your tasting bag is currently empty.</p>
+        <button type="button" class="btn-outline" id="quickAddSampleBtn">Add Solstice 250g · $18</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Demo Checkout View -->
+    <div class="drawer-body" id="checkoutView" hidden>
+      <button type="button" class="back-link" id="backToCartBtn">← Back to bag</button>
+      <form id="checkoutForm" class="checkout-form" novalidate>
+        <label class="field">
+          <span>Full Name</span>
+          <input type="text" id="chkName" placeholder="Clara Vance" required>
+        </label>
+        <label class="field">
+          <span>Email Address</span>
+          <input type="email" id="chkEmail" placeholder="clara@example.com" required>
+        </label>
+        <label class="field">
+          <span>Shipping Address</span>
+          <input type="text" id="chkAddress" placeholder="240 Mercer St, New York, NY" required>
+        </label>
+        <label class="field">
+          <span>Roastery Note (Optional)</span>
+          <textarea id="chkNote" rows="2" placeholder="Leave at concierge, include brew guide..."></textarea>
+        </label>
+        <p class="form-error" id="checkoutError" role="alert"></p>
+        <button type="submit" class="btn btn-primary modal-submit" id="placeOrderBtn">Place Demo Order</button>
+      </form>
+    </div>
+
+    <!-- Step 3: Confirmation Receipt View -->
+    <div class="drawer-body" id="checkoutSuccessView" hidden>
+      <div class="modal-success">
+        <div class="success-badge">✓</div>
+        <h4>Order scheduled for roasting</h4>
+        <p id="checkoutReceiptMsg">Thank you! Your small-batch order has been queued.</p>
+        <div class="receipt-box" id="receiptSummary"></div>
+        <button type="button" class="btn btn-primary modal-submit" id="finishOrderBtn">Continue Exploring</button>
+      </div>
+    </div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <div class="totals-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0</span>
+      </div>
+      <div class="totals-row muted">
+        <span>Roastery Shipping</span>
+        <span id="cartShipping">$5</span>
+      </div>
+      <div class="totals-row grand">
+        <strong>Total</strong>
+        <strong id="cartGrandTotal">$0</strong>
+      </div>
+      <button type="button" class="btn btn-primary modal-submit" id="proceedCheckoutBtn" disabled>Proceed to Demo Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Wholesale Enquiry Modal -->
+  <div class="modal-backdrop" id="enquiryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">✕</button>
+      <span class="eyebrow">Café &amp; Hospitality Partners</span>
+      <h3 id="modalTitle">Wholesale enquiry</h3>
+      <p class="modal-selection" id="modalSelection">Request tasting samples &amp; bespoke house blends.</p>
+
+      <form id="enquiryForm" novalidate>
+        <label class="field">
+          <span>Your Name</span>
+          <input type="text" id="custName" name="name" placeholder="Clara Vance" required>
+        </label>
+        <label class="field">
+          <span>Email Address</span>
+          <input type="email" id="custEmail" name="email" placeholder="clara@cafe.example" required>
+        </label>
+        <label class="field">
+          <span>Café Name &amp; Weekly Volume</span>
+          <textarea id="custNotes" name="notes" rows="3" placeholder="Tell us about your espresso program or pour-over bar..."></textarea>
+        </label>
+        <p class="form-error" id="formError" role="alert"></p>
+        <button type="submit" class="btn btn-primary modal-submit">Send Enquiry</button>
+      </form>
+
+      <div class="modal-success" id="modalSuccess" hidden>
+        <div class="success-badge">✓</div>
+        <h4>Enquiry received</h4>
+        <p id="successMessage">Our head roaster will send tasting notes and sample options shortly.</p>
+        <button type="button" class="btn btn-primary" id="doneModalBtn">Back to Brew &amp; Bean</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
